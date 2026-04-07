@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Scheduling App - CAPMINDS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <div class="top-nav">
+        <div class="nav-brand">
+            <div class="logo">
+                <img src="capminds-logo.png" alt="Capminds logo">
+            </div>
+            <h2>CAPMINDS</h2>
+        </div>
+        <button id="bookBtn" class="btn-primary">+ Book Appointment</button>
+    </div>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Toggle navigation">
+                <span id="sidebarToggleIcon"><<</span>
+            </button>
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-page="calendar">
+                    <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                        <path d="M3 10H21" stroke="currentColor" stroke-width="2"/>
+                        <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span>Calendar</span>
+                </li>
+                <li class="menu-item" data-page="dashboard">
+                    <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2"/>
+                        <rect x="13" y="3" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2"/>
+                        <rect x="3" y="13" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2"/>
+                        <rect x="13" y="13" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <span> Dashboard</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main">
+            <!-- Calendar Page -->
+            <div id="calendarPage" class="page active">
+                <div class="calendar-container">
+                    <div class="calendar">
+                        <div class="calendar-header-panel">
+                            <div class="calendar-title-group">
+                                <h3 id="monthYear"></h3>
+                            </div>
+                            <div class="calendar-controls">
+                                <button id="prevMonth" class="nav-btn">&larr;</button>
+                                <button id="nextMonth" class="nav-btn">&rarr;</button>
+                                <button id="todayBtn" class="btn-secondary">Today</button>
+                            </div>
+                        </div>
+
+                        <div class="weekdays">
+                            <div class="weekday">Sunday</div>
+                            <div class="weekday">Monday</div>
+                            <div class="weekday">Tuesday</div>
+                            <div class="weekday">Wednesday</div>
+                            <div class="weekday">Thursday</div>
+                            <div class="weekday">Friday</div>
+                            <div class="weekday">Saturday</div>
+                        </div>
+                        <div class="days" id="calendarBody"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Page -->
+            <div id="dashboardPage" class="page">
+                <div class="dashboard-top-card">
+                    <div>
+                        
+                        <h2 class="dashboard-page-title">Appointment Details</h2>
+                    </div>
+                    <div class="dashboard-filters">
+                        <input type="text" id="patientSearch" placeholder="Patient Search" class="search-input">
+                        <input type="text" id="doctorSearch" placeholder="Doctor Search" class="search-input">
+                        <input type="date" id="dateFrom" class="filter-date">
+                        <span class="filter-separator">to</span>
+                        <input type="date" id="dateTo" class="filter-date">
+                        <button id="filterBtn" type="button" class="btn-primary">Update</button>
+                    </div>
+                </div>
+
+                <div class="appointments-card">
+                    <div class="appointments-table">
+                        <table>
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Hospital</th>
+                                <th>Specialty</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Reason</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentsTableBody">
+                            <tr class="empty-row">
+                                <td colspan="8" style="text-align: center; padding: 20px;">No appointments found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Schedule Appointment -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Schedule Appointment</h2>
+                <button id="closeModal" class="close-btn">&times;</button>
+            </div>
+
+            <form id="appointmentForm" class="form-grid">
+                <div class="form-group">
+                    <label>Patient Name</label>
+                    <div class="input-icon">
+                        <span class="icon-holder">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M4 22C4 17.5817 7.58172 14 12 14C16.4183 14 20 17.5817 20 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <input type="text" id="patient" placeholder="Patient name" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Doctor Name</label>
+                    <div class="input-icon select-field">
+                        <span class="icon-holder">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M6 22C6 18.6863 8.68629 16 12 16C15.3137 16 18 18.6863 18 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <select id="doctor" required>
+                            <option value="" disabled selected>Select doctor</option>
+                            <option value="James Marry">James Marry</option>
+                            <option value="Emily Johnson">Emily Johnson</option>
+                            <option value="Michael Lee">Michael Lee</option>
+                            <option value="Sarah Patel">Sarah Patel</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Hospital Name</label>
+                    <div class="input-icon select-field">
+                        <span class="icon-holder">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 7L12 2L20 7V20H4V7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9 22V12H15V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 14V18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M10 16H14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <select id="hospital" required>
+                            <option value="" disabled selected>Select hospital</option>
+                            <option value="KMCH">KMCH</option>
+                            <option value="Ultracare">Ultracare</option>
+                            <option value="Krishna Medical">Krishna Medical</option>
+                            <option value="City Health Clinic">City Health Clinic</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Specialty</label>
+                    <div class="input-icon select-field">
+                        <span class="icon-holder">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L20 6V12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12V6L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 14H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <select id="specialty" required>
+                            <option value="" disabled selected>Select specialty</option>
+                            <option value="Dermatology">Dermatology</option>
+                            <option value="Cardiology">Cardiology</option>
+                            <option value="Pediatrics">Pediatrics</option>
+                            <option value="Orthopedics">Orthopedics</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Date</label>
+                    <div class="input-icon">
+                        <span class="icon-holder">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 2V6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16 2V6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M4 10H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <rect x="4" y="6" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </span>
+                        <input type="date" id="date" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Time</label>
+                    <div class="input-icon">
+                        <span class="icon-holder">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 7V12L15 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <input type="time" id="time" required>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Reason</label>
+                    <textarea id="reason" placeholder="Enter reason for appointment" rows="3"></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelBtn" class="btn-secondary">Cancel</button>
+                    <button type="submit" id="saveBtn" class="btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
